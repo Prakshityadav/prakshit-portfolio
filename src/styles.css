@@ -1,0 +1,676 @@
+/* :root{--bg:#0b1220;--fg:#e8edf7;--mut:#8a97b1;--card:#121b2e;--line:#22304d;--acc:#6f8cff;--acc2:#ff6b4a;scroll-behavior:smooth}
+:root[data-mode=light]{--bg:#eef1f6;--fg:#0f1b2d;--mut:#5a6782;--card:#fff;--line:#d5dbe6;--acc:#2447f5;--acc2:#e5421f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 "DM Sans",system-ui,sans-serif;transition:background .3s}
+a{color:inherit}h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,5vw,4rem);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:800 1.3rem "Bricolage Grotesque";text-decoration:none}
+.nav nav{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}.nav nav a{text-decoration:none;color:var(--mut);text-transform:capitalize}.nav nav a:hover{color:var(--fg)}
+.nav button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:.3rem .9rem;cursor:pointer;font:inherit}
+main,footer{max-width:1100px;margin:auto;padding:0 clamp(1rem,5vw,2rem)}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-block:4rem}
+.hi{color:var(--acc2);font-weight:700;margin:0 0 .5rem}
+h1{font-size:clamp(3rem,13vw,9rem);font-weight:800;letter-spacing:-.04em}
+.role{font:700 clamp(1.3rem,3.5vw,2.2rem) "Bricolage Grotesque";color:var(--acc);margin:.8rem 0 1.5rem;height:2.4rem;overflow:hidden}
+.role span{display:block;animation:swap .6s ease}@keyframes swap{from{transform:translateY(100%);opacity:0}}
+.bio{max-width:62ch;color:var(--mut)}.photo{position:absolute;right:0;top:15%;width:min(260px,30vw);border-radius:50%;aspect-ratio:1;object-fit:cover}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{padding:.7rem 1.4rem;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--fg)}
+.sec{padding-block:4.5rem;border-top:1px solid var(--line)}.sec h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:2rem;letter-spacing:-.02em}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.skills h3,.sub{font-size:1.1rem;margin-bottom:.7rem;color:var(--mut)}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{border:1px solid var(--line);background:var(--card);padding:.3rem .8rem;border-radius:8px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-decoration:none;margin-bottom:1rem}
+.grid .card{margin:0}.card h3{font-size:1.25rem;margin-bottom:.4rem}.card p{margin:.2rem 0 .6rem;color:var(--mut)}
+a.card:hover{border-color:var(--acc)}small,.muted{color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0 0 0 1.2rem;border-left:2px solid var(--acc)}
+.tl li{display:flex;flex-direction:column;margin-bottom:1.6rem}.tl p{margin:.3rem 0 0;color:var(--mut)}
+footer{padding-block:3rem;color:var(--mut);text-align:center}
+@media(max-width:720px){.nav nav a{display:none}.photo{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.projects-note{margin:-.8rem 0 1.4rem}.projects-note a{color:var(--acc)} */
+
+
+
+:root {
+  --bg: #080d19;
+  --fg: #edf2ff;
+  --mut: #929db5;
+  --card: #111a2d;
+  --line: #26334e;
+  --acc: #7c96ff;
+  --acc2: #ff8066;
+  --glow: rgba(124, 150, 255, 0.15);
+  --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  scroll-behavior: smooth;
+}
+
+:root[data-mode="light"] {
+  --bg: #f5f7fc;
+  --fg: #111b30;
+  --mut: #63708a;
+  --card: #ffffff;
+  --line: #e0e5ef;
+  --acc: #3859e8;
+  --acc2: #e65c42;
+  --glow: rgba(56, 89, 232, 0.09);
+  --shadow: 0 15px 40px rgba(30, 50, 100, 0.08);
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 80% 5%, var(--glow), transparent 35%),
+    var(--bg);
+  color: var(--fg);
+  font: 400 1.02rem/1.7 "DM Sans", system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  line-height: 1.1;
+  margin: 0;
+}
+
+p {
+  line-height: 1.75;
+}
+
+::selection {
+  background: var(--acc);
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 4px;
+}
+
+/* Navigation */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font: 800 1.4rem "Bricolage Grotesque";
+  text-decoration: none;
+  letter-spacing: -0.04em;
+  background: linear-gradient(120deg, var(--fg), var(--acc));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.3rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav nav a {
+  position: relative;
+  text-decoration: none;
+  color: var(--mut);
+  text-transform: capitalize;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nav nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--acc);
+  transition: width 0.25s ease;
+}
+
+.nav nav a:hover {
+  color: var(--fg);
+}
+
+.nav nav a:hover::after {
+  width: 100%;
+}
+
+.nav button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  border-radius: 99px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.2s ease;
+}
+
+.nav button:hover {
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+
+/* Main layout */
+
+main,
+footer {
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 clamp(1rem, 5vw, 2rem);
+}
+
+/* Hero section */
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-block: 5rem;
+}
+
+.hi {
+  color: var(--acc2);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.8rem;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  max-width: 850px;
+}
+
+.role {
+  font: 700 clamp(1.35rem, 3.5vw, 2.3rem) "Bricolage Grotesque";
+  color: var(--acc);
+  margin: 1.2rem 0 1.5rem;
+  height: 2.8rem;
+  overflow: hidden;
+}
+
+.role span {
+  display: block;
+  animation: swap 0.6s ease;
+}
+
+@keyframes swap {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.bio {
+  max-width: 650px;
+  color: var(--mut);
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.photo {
+  position: absolute;
+  right: 2%;
+  top: 18%;
+  width: min(270px, 28vw);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 4px solid var(--line);
+  box-shadow: 0 0 0 12px var(--glow), var(--shadow);
+}
+
+/* Buttons */
+
+.cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  background: var(--acc);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 25px var(--glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--glow);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  border-color: var(--acc);
+  background: var(--glow);
+}
+
+/* Sections */
+
+.sec {
+  padding-block: 5rem;
+  border-top: 1px solid var(--line);
+}
+
+.sec h2 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  margin-bottom: 2.2rem;
+  letter-spacing: -0.045em;
+}
+
+.sec h2::first-letter {
+  color: var(--acc);
+}
+
+/* Skills */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.skills > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 1.4rem;
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.skills > div:hover {
+  transform: translateY(-5px);
+  border-color: var(--acc);
+}
+
+.skills h3,
+.sub {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--fg);
+}
+
+/* Skill tags */
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chips li {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--mut);
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.chips li:hover {
+  color: var(--acc);
+  border-color: var(--acc);
+  background: var(--glow);
+}
+
+/* Projects and cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.3rem;
+}
+
+.card {
+  display: block;
+  background: linear-gradient(
+    145deg,
+    var(--card),
+    color-mix(in srgb, var(--card) 85%, var(--acc))
+  );
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.grid .card {
+  margin: 0;
+  min-height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--acc);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+}
+
+.card p {
+  margin: 0.3rem 0 1rem;
+  color: var(--mut);
+  font-size: 0.96rem;
+}
+
+.card small {
+  display: inline-block;
+  color: var(--acc);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.projects-note {
+  margin: -0.8rem 0 1.5rem;
+  color: var(--mut);
+}
+
+.projects-note a {
+  color: var(--acc);
+  font-weight: 600;
+}
+
+/* Two-column sections */
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+/* Timeline */
+
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--line);
+}
+
+.tl li {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.tl li::before {
+  content: "";
+  position: absolute;
+  left: -1.92rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  background: var(--acc);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--glow);
+}
+
+.tl h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.tl p {
+  margin: 0.4rem 0 0;
+  color: var(--mut);
+}
+
+/* Footer */
+
+footer {
+  padding-block: 3.5rem;
+  color: var(--mut);
+  text-align: center;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+  .photo {
+    width: 190px;
+    right: 1rem;
+    top: 20%;
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    padding: 0.9rem 1rem;
+  }
+
+  .nav nav {
+    gap: 0.7rem;
+  }
+
+  .nav nav a {
+    display: none;
+  }
+
+  .photo {
+    display: none;
+  }
+
+  .hero {
+    min-height: 75vh;
+    padding-block: 4rem;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
+
+  .sec {
+    padding-block: 3.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .cta {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep full name on one line */
+.hero h1 {
+  white-space: nowrap;
+  width: 100%;
+  max-width: none;
+  font-size: clamp(2.5rem, 9vw, 7rem);
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+}
+
+/* Adjust name size on smaller screens */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    letter-spacing: -0.055em;
+  }
+}
+
+/* Fixed layout issues on very small screens */
+
+
+/* Wider page layout */
+main,
+footer {
+  width: min(100% - 8vw, 1450px);
+  max-width: 1450px;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* Hero section */
+.hero {
+  min-height: 85vh;
+  padding-block: 5rem;
+  padding-inline: 0;
+}
+
+/* Better hero text width */
+.bio {
+  max-width: 750px;
+}
+
+/* Wider skills grid */
+.skills {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Wider project cards */
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Better section spacing */
+.sec {
+  padding-block: 5rem;
+}
+
+/* Responsive layout */
+@media (min-width: 1600px) {
+  main,
+  footer {
+    width: min(100% - 10vw, 1500px);
+  }
+}
+
+@media (max-width: 720px) {
+  main,
+  footer {
+    width: calc(100% - 2rem);
+  }
+
+  .hero {
+    min-height: 75vh;
+    padding-block: 3rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.bio {
+  width: 100%;
+  max-width: 850px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  color: var(--mut);
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
